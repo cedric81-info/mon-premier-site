@@ -4,48 +4,140 @@
   <meta charset="UTF-8">
   <title>Mon premier site GitHub</title>
   <style>
+    /* Pour que les largeurs et bordures se calculent proprement */
+    * {
+      box-sizing: border-box;
+    }
     body {
+      margin: 0; /* Enlève le cadre blanc par défaut autour de la page */
+      min-height: 100vh; /* Force la page à prendre au moins tout l'écran */
+      display: flex;
+      flex-direction: column;
       font-family: Arial, sans-serif;
-      background-color: #f4f6f8;
+      color: #1e293b;
+      /* Dégradé de couleur sur toute la page */
+      background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 55%, #0d9488 100%);
+    }
+
+    /* 1. Bandeau coloré tout en haut */
+    header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 18px 24px;
       text-align: center;
-      padding: 60px 20px;
-      color: #222;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    header p {
+      margin: 4px 0 0 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    /* 2. Zone centrale (prend tout l'espace libre et pousse le bas de page) */
+    main {
+      flex: 1;
+      padding: 50px 20px;
+      text-align: center;
     }
     .carte {
-      background: white;
-      max-width: 520px;
+      background-color: #ffffff;
+      max-width: 560px;
       margin: auto;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
-    h1 { color: #0969da; }
-/* Apparence du bouton */
+    h1 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+    /* Petit encart coloré à l'intérieur de la carte */
+    .encart {
+      background-color: #fef3c7;
+      border-left: 5px solid #f59e0b;
+      color: #78350f;
+      padding: 12px 16px;
+      margin: 20px 0;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 15px;
+    }
+/* Bouton Google */
     .bouton {
-         display: inline-block;
-         margin-top: 12px;
-         padding: 12px 24px;
-         background-color: #0969da;
-         color: white;
-         text-decoration: none;
-         font-weight: bold;
-         border-radius: 8px;
-         transition: background-color 0.2s ease;
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 26px;
+      background-color: #f59e0b;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
     }
 /* Changement de couleur quand la souris passe dessus */
     .bouton:hover {
-      background-color: #0550ae;
+      background-color: #d97706;
+    }
+    /* 3. Pied de page (footer) tout en bas */
+    footer {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 14px;
+      border-top: 3px solid #0d9488;
+    }
+    .liens-footer {
+      margin-bottom: 12px;
+    }
+    .liens-footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .liens-footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer p {
+      margin: 6px 0;
+      color: #94a3b8;
     }
   </style>
 </head>
-<body>
-  <div class="carte">
-    <h1>Bonjour, mon site est en ligne !</h1>
-    <p>Ceci est mon premier projet brouillon créé avec VS Code et publié via GitHub.</p>
-    <p>Cette phrase est nouvelle (version2)</p>
-    <p>
+<body id="top">
+
+  <header>
+    <strong>Mon Site Brouillon</strong>
+    <p>Espace de test HTML, CSS et GitHub Pages</p>
+  </header>
+
+  <main>
+    <div class="carte">
+      <h1>Bonjour, mon site est en couleur !</h1>
+      <p>Cette page sert à tester les couleurs sur tout l'écran et un vrai pied de page.</p>
+
+      <div class="encart">
+        Astuce : change les codes couleur dans la partie <strong>style</strong> et observe le résultat en direct après <strong>Ctrl + S</strong>.
+      </div>
+
+      <p>
         <a class="bouton" href="https://www.google.fr" target="_blank" rel="noopener noreferrer">Aller sur Google</a>
-    </p>
-  </div>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="liens-footer">
+      <a href="#top">Haut de page</a>
+      <a href="#mentions-legales">Mentions légales</a>
+      <a href="#confidentialite">Confidentialité</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>&copy; 2027 cedric81-info — Tous droits réservés.</p>
+    <p>Site statique de démonstration hébergé gratuitement sur GitHub Pages.</p>
+  </footer>
+
 </body>
 </html>
